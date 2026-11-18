@@ -1,0 +1,4 @@
+<a href="{{ route('admin.dashboard') }}" class="side-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"><x-icon name="layout-dashboard" :size="18"/><span x-show="!collapsed || drawer">Ringkasan</span></a>
+<a href="{{ route('admin.verifikasi.index') }}" class="side-link {{ request()->routeIs('admin.verifikasi.*') ? 'active' : '' }}"><x-icon name="clipboard-list" :size="18"/><span x-show="!collapsed || drawer">Laporan Masuk</span></a>
+<a href="{{ route('admin.ulasan') }}" class="side-link {{ request()->routeIs('admin.ulasan') ? 'active' : '' }}"><x-icon name="messages-square" :size="18"/><span x-show="!collapsed || drawer">Ulasan Masuk</span></a>
+<a href="{{ route('admin.profil') }}" class="side-link {{ request()->routeIs('admin.profil') ? 'active' : '' }}"><x-icon name="user" :size="18"/><span x-show="!collapsed || drawer">Profil</span></a>

@@ -1,0 +1,4 @@
+<a href="{{ route('staff.dashboard') }}" class="side-link {{ request()->routeIs('staff.dashboard') ? 'active' : '' }}"><x-icon name="layout-dashboard" :size="18"/><span x-show="!collapsed || drawer">Ringkasan</span></a>
+<a href="{{ route('staff.laporan.index') }}" class="side-link {{ request()->routeIs('staff.laporan.index') ? 'active' : '' }}"><x-icon name="files" :size="18"/><span x-show="!collapsed || drawer">Pengeluaran Saya</span></a>
+<a href="{{ route('staff.laporan.create') }}" class="side-link {{ request()->routeIs('staff.laporan.create') ? 'active' : '' }}"><x-icon name="file-plus" :size="18"/><span x-show="!collapsed || drawer">Buat Laporan</span></a>
+<a href="{{ route('staff.profil') }}" class="side-link {{ request()->routeIs('staff.profil') ? 'active' : '' }}"><x-icon name="user" :size="18"/><span x-show="!collapsed || drawer">Profil</span></a>

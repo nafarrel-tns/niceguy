@@ -1,0 +1,5 @@
+<a href="{{ route('student.dashboard') }}" class="side-link {{ request()->routeIs('student.dashboard') ? 'active' : '' }}"><x-icon name="layout-dashboard" :size="18"/><span x-show="!collapsed || drawer">Ringkasan</span></a>
+<a href="{{ route('transparansi') }}" class="side-link {{ request()->routeIs('transparansi') ? 'active' : '' }}"><x-icon name="search" :size="18"/><span x-show="!collapsed || drawer">Jelajahi Transparansi</span></a>
+<a href="{{ route('student.ulasan') }}" class="side-link {{ request()->routeIs('student.ulasan') ? 'active' : '' }}"><x-icon name="pen-line" :size="18"/><span x-show="!collapsed || drawer">Tulis Ulasan</span></a>
+<a href="{{ route('student.ulasan.saya') }}" class="side-link {{ request()->routeIs('student.ulasan.saya*') ? 'active' : '' }}"><x-icon name="messages-square" :size="18"/><span x-show="!collapsed || drawer">Ulasan Saya</span></a>
+<a href="{{ route('student.profil') }}" class="side-link {{ request()->routeIs('student.profil') ? 'active' : '' }}"><x-icon name="user" :size="18"/><span x-show="!collapsed || drawer">Profil</span></a>

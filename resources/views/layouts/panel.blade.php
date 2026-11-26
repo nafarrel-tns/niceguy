@@ -1,6 +1,7 @@
 @extends('layouts.base')
 @section('layout', 'panel')
 @section('body')
+<<<<<<< HEAD
 <div x-data="{collapsed: localStorage.getItem('ff-side')==='1', drawer:false}" x-init="$watch('collapsed', v => localStorage.setItem('ff-side', v ? '1' : '0'))" class="min-h-screen md:flex">
   <div x-cloak x-show="drawer" x-transition.opacity class="fixed inset-0 z-40 bg-deep/60 backdrop-blur-sm md:hidden" @click="drawer=false" @keydown.escape.window="drawer=false"></div>
   <aside class="fixed bottom-3 left-3 top-3 z-50 flex w-64 -translate-x-[115%] flex-col overflow-hidden rounded-[2rem] bg-gradient-to-b from-forest to-deep p-4 text-cream transition-all duration-500 md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:shrink-0 md:translate-x-0"
@@ -30,6 +31,27 @@
     <main id="main" class="mx-auto max-w-7xl px-2 pb-10 pt-8 md:px-6">
       <h1 class="font-display text-4xl text-forest md:text-6xl">@yield('heading')</h1>
       <div class="mt-7">@yield('content')</div>
+=======
+<div class="dev-panel">
+  <aside class="dev-sidebar">
+    <a href="{{ route('home') }}" class="dev-brand dev-side-brand"><span class="dev-brand-mark">F</span><span>FundFlow<small>Workspace</small></span></a>
+    <div class="dev-side-label">MENU UTAMA</div>
+    <nav class="dev-side-nav">@include('partials.menu-'.auth()->user()->role)</nav>
+    <div class="dev-side-account">
+      <div class="dev-avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</div>
+      <div><b>{{ auth()->user()->name }}</b><small>{{ auth()->user()->roleLabel() }}</small></div>
+    </div>
+    <form method="POST" action="{{ route('logout') }}">@csrf<button class="dev-logout" type="submit">Keluar dari akun</button></form>
+  </aside>
+  <div class="dev-panel-main">
+    <header class="dev-panel-header">
+      <div><span class="dev-kicker">@yield('eyebrow', 'RUANG KERJA')</span><div class="dev-panel-context">FundFlow / {{ auth()->user()->roleLabel() }}</div></div>
+      <a href="{{ route('transparansi') }}" class="dev-button dev-button-small">Lihat situs publik</a>
+    </header>
+    <main id="main" class="dev-panel-content">
+      <div class="dev-page-heading"><div><p class="dev-kicker">DASHBOARD</p><h1>@yield('heading')</h1></div><span class="dev-version">Development build</span></div>
+      @yield('content')
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
     </main>
   </div>
 </div>

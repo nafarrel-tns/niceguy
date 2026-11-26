@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
+<<<<<<< HEAD
 <meta name="theme-color" content="#0F3D3E">
 <title>@yield('title', 'FundFlow') — FundFlow</title>
 <meta name="description" content="@yield('description', 'Transparansi alokasi dan realisasi dana fasilitas kampus. Setiap rupiah punya catatan.')">
@@ -32,11 +33,26 @@ try{if(!sessionStorage.getItem('ff-intro')&&!matchMedia('(prefers-reduced-motion
 
 @yield('body')
 
+=======
+<meta name="theme-color" content="#24483e">
+<title>@yield('title', 'FundFlow') — FundFlow</title>
+<meta name="description" content="@yield('description', 'Platform transparansi alokasi dan realisasi dana fasilitas kampus.')">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}">
+<script defer src="{{ asset('vendor/chart.umd.js') }}"></script>
+<script defer src="{{ asset('vendor/alpine.min.js') }}"></script>
+<script defer src="{{ asset('js/fundflow.js') }}"></script>
+@stack('head')
+</head>
+<body class="font-sans antialiased" data-layout="@yield('layout', 'public')">
+<a href="#main" class="sr-only focus:not-sr-only">Lewati ke konten</a>
+@yield('body')
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
 @php
   $flash = collect([['success', session('success')], ['error', session('error')], ['info', session('info')]])
     ->filter(fn ($f) => $f[1])->map(fn ($f) => ['type' => $f[0], 'msg' => $f[1]])->values();
   if ($errors->any() && ! session('error')) { $flash->push(['type' => 'error', 'msg' => 'Terdapat isian yang perlu diperbaiki.']); }
 @endphp
+<<<<<<< HEAD
 <div x-data="toasts(@js($flash))" class="fixed bottom-5 right-5 z-[150] flex w-[min(92vw,23rem)] flex-col gap-2" role="status" aria-live="polite">
   <template x-for="t in items" :key="t.id">
     <div x-transition:enter="transition duration-500 ease-out" x-transition:enter-start="translate-y-6 opacity-0 scale-95" x-transition:enter-end="translate-y-0 opacity-100 scale-100" x-transition:leave="transition duration-300" x-transition:leave-end="opacity-0 translate-x-8"
@@ -45,6 +61,11 @@ try{if(!sessionStorage.getItem('ff-intro')&&!matchMedia('(prefers-reduced-motion
       <span class="flex-1"><b class="mr-1" x-text="{success:'Berhasil.',error:'Gagal.',info:'Info.',warning:'Perhatian.'}[t.type]"></b><span x-text="t.msg"></span></span>
       <button type="button" class="text-muted hover:text-ink" @click="remove(t.id)" aria-label="Tutup notifikasi"><x-icon name="x" :size="16"/></button>
     </div>
+=======
+<div x-data="toasts(@js($flash))" class="dev-toast-area" role="status" aria-live="polite">
+  <template x-for="t in items" :key="t.id">
+    <div class="dev-toast"><b x-text="{success:'Berhasil',error:'Gagal',info:'Info',warning:'Perhatian'}[t.type]"></b><span x-text="t.msg"></span><button type="button" @click="remove(t.id)">Tutup</button></div>
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
   </template>
 </div>
 @stack('scripts')

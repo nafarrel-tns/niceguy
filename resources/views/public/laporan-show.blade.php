@@ -2,7 +2,11 @@
 @section('title', $report->reference.' — '.$report->title)
 @section('content')
 <div class="mx-auto max-w-7xl px-4 py-10">
+<<<<<<< HEAD
   <a href="{{ route('laporan.index') }}" class="text-sm font-semibold text-forest hover:text-copper">← Kembali ke arsip laporan</a>
+=======
+  <a href="{{ route('transparansi') }}" class="text-sm font-semibold text-forest hover:text-copper">← Kembali ke arsip</a>
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
   <header class="mt-4 grid gap-6 border-b border-line pb-6 lg:grid-cols-12">
     <div class="lg:col-span-8"><p class="num meta">{{ $report->reference }} · {{ $report->sector->sector_name }}</p>
       <h1 class="rv font-display mt-2 text-4xl text-forest md:text-6xl">{{ $report->title }}</h1></div>

@@ -50,6 +50,7 @@ class TransparencyController extends Controller
         };
     }
 
+<<<<<<< HEAD
     /** Halaman Transparansi = ringkasan & sorotan. Daftar lengkap ada di /laporan. */
     public function index(Request $request, FinancialService $fin)
     {
@@ -71,6 +72,10 @@ class TransparencyController extends Controller
 
     public function directory(Request $request, FinancialService $fin)
     {
+=======
+    public function index(Request $request, FinancialService $fin)
+    {
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
         $query = ExpenditureReport::verified()->with('sector');
         self::applyFilters($query, $request);
         self::applySort($query, $request->query('sort'));
@@ -86,7 +91,11 @@ class TransparencyController extends Controller
         if ($request->filled('min')) $chips['min'] = 'Min: '.\App\Support\Fmt::rupiah($request->query('min'));
         if ($request->filled('max')) $chips['max'] = 'Maks: '.\App\Support\Fmt::rupiah($request->query('max'));
 
+<<<<<<< HEAD
         return view('public.laporan-index', [
+=======
+        return view('public.transparansi', [
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
             'reports' => $reports,
             'sectors' => $sectors,
             'overview' => $fin->overview(),

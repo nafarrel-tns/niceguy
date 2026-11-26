@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+<<<<<<< HEAD
 use App\Http\Controllers\Admin\SectorAdminController;
+=======
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\DocumentController;
@@ -15,7 +18,11 @@ use Illuminate\Support\Facades\Route;
 // ---------- Publik ----------
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/transparansi', [TransparencyController::class, 'index'])->name('transparansi');
+<<<<<<< HEAD
 Route::get('/laporan', [TransparencyController::class, 'directory'])->name('laporan.index');
+=======
+Route::redirect('/laporan', '/transparansi')->name('laporan.index');
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
 Route::get('/laporan/{report}', [TransparencyController::class, 'show'])->whereNumber('report')->name('laporan.show');
 Route::get('/laporan/{report}/dokumen', [DocumentController::class, 'show'])->whereNumber('report')->name('laporan.dokumen');
 Route::get('/sektor', [SectorController::class, 'index'])->name('sektor.index');
@@ -53,8 +60,11 @@ Route::middleware(['auth', 'role:campus_staff'])->prefix('staff')->name('staff.'
     Route::get('/laporan/create', [StaffController::class, 'create'])->name('laporan.create');
     Route::post('/laporan', [StaffController::class, 'store'])->name('laporan.store');
     Route::get('/laporan/{report}', [StaffController::class, 'show'])->whereNumber('report')->name('laporan.show');
+<<<<<<< HEAD
     Route::get('/laporan/{report}/edit', [StaffController::class, 'edit'])->whereNumber('report')->name('laporan.edit');
     Route::put('/laporan/{report}', [StaffController::class, 'update'])->whereNumber('report')->name('laporan.update');
+=======
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profil');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profil.update');
 });
@@ -65,6 +75,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/verifikasi', [AdminController::class, 'verifications'])->name('verifikasi.index');
     Route::get('/verifikasi/{report}', [AdminController::class, 'verification'])->whereNumber('report')->name('verifikasi.show');
+<<<<<<< HEAD
     Route::post('/verifikasi/{report}/approve', [AdminController::class, 'approve'])->whereNumber('report')->name('verifikasi.approve');
     Route::post('/verifikasi/{report}/reject', [AdminController::class, 'reject'])->whereNumber('report')->name('verifikasi.reject');
 
@@ -80,6 +91,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/pengguna', [AdminController::class, 'users'])->name('pengguna');
     Route::put('/pengguna/{user}/role', [AdminController::class, 'updateRole'])->whereNumber('user')->name('pengguna.role');
+=======
+
+    Route::get('/ulasan', [AdminController::class, 'reviews'])->name('ulasan');
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
 
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profil');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profil.update');

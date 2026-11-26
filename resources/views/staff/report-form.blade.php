@@ -1,4 +1,5 @@
 @extends('layouts.panel')
+<<<<<<< HEAD
 @section('title', $report ? 'Ubah Laporan' : 'Buat Laporan')
 @section('eyebrow', 'Staf kampus')
 @section('heading', $report ? 'Ubah '.$report->reference : 'Buat laporan pengeluaran')
@@ -11,6 +12,20 @@
       x-data="reportForm(@js($init), @js($sectors->map(fn($s)=>['id'=>$s->id,'name'=>$s->sector_name])->values()), @js($report && $report->hasDocument()))" @submit.prevent="submit($el)">
   @csrf @if($report) @method('PUT') @endif
   @if($report && $report->status==='rejected')<div class="rounded-2xl border border-rejected p-3 text-sm lg:col-span-12"><b>Ditolak:</b> {{ $report->rejection_reason }}. Setelah disimpan, laporan akan diajukan ulang.</div>@endif
+=======
+@section('title', 'Buat Laporan')
+@section('eyebrow', 'Staf kampus')
+@section('heading', 'Buat laporan pengeluaran')
+@section('content')
+@php
+  $init = ['title'=>old('title'),'sector'=>old('facility_sector_id'),'vendor'=>old('vendor_name'),'amount'=>old('amount'),'errors'=>$errors->messages()];
+  $action = route('staff.laporan.store');
+@endphp
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="grid max-w-5xl gap-8 lg:grid-cols-12"
+      x-data="reportForm(@js($init), @js($sectors->map(fn($s)=>['id'=>$s->id,'name'=>$s->sector_name])->values()), @js($report && $report->hasDocument()))" @submit.prevent="submit($el)">
+  @csrf
+  
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
   <div class="space-y-8 lg:col-span-7">
     <fieldset class="card space-y-4 p-5"><legend class="meta px-1">01 / Informasi pengeluaran</legend>
       <div><label class="label" for="title">Judul</label><input id="title" name="title" x-model="title" class="input" :class="errors.title && 'err'" required><p class="field-err" x-text="errors.title?.[0]"></p></div>
@@ -36,7 +51,11 @@
     <dl class="divide-y divide-line text-sm">
       @foreach([['Judul','title'],['Sektor','sectorName'],['Vendor','vendor'],['Nominal','amountFmt'],['Dokumen','fileLabel']] as [$k,$v])<div class="flex justify-between gap-4 py-2"><dt class="text-muted">{{ $k }}</dt><dd class="text-right font-semibold" x-text="{{ $v }} || '—'"></dd></div>@endforeach</dl>
     <label class="flex items-start gap-2 text-sm"><input type="checkbox" x-model="confirm" class="mt-1 accent-forest"> Saya menyatakan data dan dokumen ini benar.</label>
+<<<<<<< HEAD
     <button type="submit" class="btn btn-primary w-full" :disabled="!confirm || busy"><span x-text="busy ? 'Mengirim…' : '{{ $report ? 'Simpan perubahan' : 'Kirim untuk diverifikasi' }}'"></span></button>
+=======
+    <button type="submit" class="btn btn-primary w-full" :disabled="!confirm || busy"><span x-text="busy ? 'Mengirim…' : 'Kirim untuk diverifikasi'"></span></button>
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
     <p class="text-xs text-muted">Status awal selalu “menunggu”. Hanya auditor yang dapat memverifikasi.</p></div></aside>
 </form>
 @endsection

@@ -9,13 +9,17 @@ use App\Models\FacilityReview;
 use App\Models\FacilitySector;
 use App\Models\User;
 use App\Services\FinancialService;
+<<<<<<< HEAD
 use App\Services\ReportWorkflow;
+=======
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
     public function dashboard(FinancialService $fin)
     {
+<<<<<<< HEAD
         $sectors = FacilitySector::withStats()->orderBy('id')->get();
 
         $monthly = ExpenditureReport::verified()->get(['amount', 'verified_at'])
@@ -29,6 +33,13 @@ class AdminController extends Controller
             'sectors' => $sectors,
             'monthly' => $monthly,
             'queue' => ExpenditureReport::where('status', 'pending')->with(['sector', 'user'])->oldest()->limit(5)->get(),
+=======
+        return view('admin.dashboard', [
+            'overview' => $fin->overview(),
+            'users' => User::count(),
+            'queue' => ExpenditureReport::where('status', 'pending')
+                ->with(['sector', 'user'])->latest()->limit(6)->get(),
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
         ]);
     }
 
@@ -36,9 +47,17 @@ class AdminController extends Controller
     {
         $query = ExpenditureReport::with(['sector', 'user']);
         TransparencyController::applyFilters($query, $request);
+<<<<<<< HEAD
         if (in_array($request->query('status'), ['pending', 'verified', 'rejected'], true)) {
             $query->where('status', $request->query('status'));
         }
+=======
+
+        if (in_array($request->query('status'), ['pending', 'verified', 'rejected'], true)) {
+            $query->where('status', $request->query('status'));
+        }
+
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
         $query->orderByRaw("CASE WHEN status = 'pending' THEN 0 ELSE 1 END");
         TransparencyController::applySort($query, $request->query('sort'), 'created_at');
 
@@ -52,6 +71,7 @@ class AdminController extends Controller
     public function verification(ExpenditureReport $report)
     {
         $report->load(['sector', 'user', 'verifier']);
+<<<<<<< HEAD
         return view('admin.verif-show', compact('report'));
     }
 
@@ -68,18 +88,33 @@ class AdminController extends Controller
         return redirect()->route('admin.verifikasi.show', $report)->with('success', 'Laporan ditolak. Staf dapat melihat alasannya.');
     }
 
+=======
+
+        return view('admin.verif-show', compact('report'));
+    }
+
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
     public function reviews(Request $request)
     {
         $query = FacilityReview::with(['sector', 'user']);
         $status = $request->query('status', 'pending');
+<<<<<<< HEAD
         if (in_array($status, ['pending', 'approved', 'rejected'], true)) {
             $query->where('status', $status);
         }
+=======
+
+        if (in_array($status, ['pending', 'approved', 'rejected'], true)) {
+            $query->where('status', $status);
+        }
+
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
         return view('admin.reviews', [
             'reviews' => $query->latest()->paginate(10)->withQueryString(),
             'status' => $status,
         ]);
     }
+<<<<<<< HEAD
 
     public function moderate(Request $request, FacilityReview $review, ReportWorkflow $flow)
     {
@@ -112,4 +147,6 @@ class AdminController extends Controller
         $user->save();
         return back()->with('success', 'Peran '.$user->name.' diperbarui.');
     }
+=======
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
 }

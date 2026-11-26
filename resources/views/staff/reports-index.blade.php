@@ -12,6 +12,10 @@
 @if($reports->isEmpty())<x-empty title="Tidak ada laporan." text="Belum ada pengajuan atau tidak ada yang cocok dengan filter."><a href="{{ route('staff.laporan.create') }}" class="btn btn-primary btn-sm mt-4">Buat laporan</a></x-empty>
 @else<div class="card overflow-x-auto"><table class="ledger"><thead><tr><th>Ref</th><th>Judul</th><th>Sektor</th><th class="r">Nominal</th><th>Diajukan</th><th>Status</th><th></th></tr></thead><tbody>
 @foreach($reports as $r)<tr><td class="num font-semibold">{{ $r->reference }}</td><td class="min-w-[14rem]">{{ $r->title }}</td><td>{{ $r->sector->sector_name }}</td><td class="num r">@rupiah($r->amount)</td><td class="whitespace-nowrap">{{ \App\Support\Fmt::date($r->created_at) }}</td><td><x-stamp :status="$r->status"/></td>
+<<<<<<< HEAD
 <td class="whitespace-nowrap"><a class="font-semibold text-forest underline" href="{{ route('staff.laporan.show', $r) }}">Detail</a>@can('update', $r) · <a class="font-semibold text-copper underline" href="{{ route('staff.laporan.edit', $r) }}">{{ $r->status==='rejected' ? 'Perbaiki' : 'Ubah' }}</a>@endcan</td></tr>@endforeach</tbody></table></div>
+=======
+<td class="whitespace-nowrap"><a class="font-semibold text-forest underline" href="{{ route('staff.laporan.show', $r) }}">Detail</a></td></tr>@endforeach</tbody></table></div>
+>>>>>>> 58f1ec2033cc128e7920d59326b41b4a5d0e7aca
 <div class="mt-4">{{ $reports->links() }}</div>@endif
 @endsection
